@@ -54,10 +54,10 @@
               <%_ } else if (media.type === "text") { _%>
           <p><%- media.content %></p>
               <%_ } else if (media.type === "image") { _%>
-          <img src="<%= media.src %>" width="<%= media.width %>" height="<%= media.height %>" alt="<%= media.alt %>">
+          <img src="<%= media.src %>" loading="lazy" decoding="async" width="<%= media.width %>" height="<%= media.height %>" alt="<%= media.alt %>">
               <%_ } else if (media.type === "image-caption") { _%>
           <figure>
-            <img src="<%= media.src %>" width="<%= media.width %>" height="<%= media.height %>" alt="<%= media.alt %>">
+            <img src="<%= media.src %>" loading="lazy" decoding="async" width="<%= media.width %>" height="<%= media.height %>" alt="<%= media.alt %>">
             <figcaption><%- media.caption %></figcaption>
           </figure>
               <%_ } else if (media.type === "video") { _%>
@@ -104,7 +104,7 @@
     </div>
   </main>
 
-  <script src="/js/project.min.js"></script>
+  <script src="/js/project.min.js" defer></script>
   <!-- the un-minified version can be found at "/js/project.js" -->
   <!-- (or visit the github source) -->
 </body>

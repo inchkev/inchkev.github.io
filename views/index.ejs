@@ -88,7 +88,7 @@
             <a href="projects/<%= project.slug %>" aria-label="Visit project: <%= project.title %>">
             <%_ } _%>
               <%_ if (project.thumbnail.type === "image") { _%>
-              <img src="<%= project.thumbnail.src %>" width="<%= project.thumbnail.width %>" height="<%= project.thumbnail.height %>" alt="<%= project.thumbnail.alt %>">
+              <img src="<%= project.thumbnail.src %>" decoding="async" width="<%= project.thumbnail.width %>" height="<%= project.thumbnail.height %>" alt="<%= project.thumbnail.alt %>">
               <%_ } else if (project.thumbnail.type === "video") { _%>
               <video width="<%= project.thumbnail.width %>" height="<%= project.thumbnail.height %>" muted autoplay loop playsinline>
                 <source src="<%= project.thumbnail.src.webm %>" type="video/webm">
@@ -111,7 +111,7 @@
     <p><a href="https://font.fish">font.fish</a></p>
   </footer>
 
-  <script src="/js/index.min.js"></script>
+  <script src="/js/index.min.js" defer></script>
   <!-- the un-minified version can be found at "/js/index.js" -->
   <!-- (or visit the github source) -->
 </body>
