@@ -1,4 +1,5 @@
 :root {
+  --color-background: #f8f8f8;
   --color-design: #008400;
   --color-programming: #b06200;
   --color-other: #bd1c90;
@@ -12,7 +13,7 @@ html, body, main {
   width: 100%;
   height: 100%;
   -webkit-font-smoothing: antialiased;
-  background-color: #f9f8f8;
+  background-color: var(--color-background);
   color: black;
 }
 
@@ -40,7 +41,7 @@ footer {
 
 footer * {
   display: inline-block;
-  background-color: #f9f8f8;
+  background-color: var(--color-background);
 }
 
 h1, h2, h3, h4, h5, h6, p, th, td, button {
