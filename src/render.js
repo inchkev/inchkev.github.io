@@ -29,6 +29,9 @@ marked.use({
   headerIds: false,
 });
 
+// Reserved files
+const HOME_FILENAME = '_index.json';
+
 // Pre-compiled regexes
 const IMAGE_EXT_RE = /\.(jpe?g|png|gif|webp|apng|svg|bmp|ico)$/i;
 const IMAGE_THUMB_EXT_RE = /\.(jpe?g|png|webp)$/i;
@@ -96,12 +99,25 @@ async function main() {
   const contentDir = path.join(__dirname, '..', CONTENT_DIRNAME);
   const contentFiles = await fs.readdir(contentDir);
 
+  /* get project visibility */
+  const homePath = path.join(contentDir, HOME_FILENAME);
+  const home = JSON.parse(await fs.readFile(homePath, 'utf8'));
+  const hiddenProjects = new Set(
+    home.projects.filter(s => s.startsWith('.')).map(s => s.slice(1))
+  );
+
   /* render project pages */
 
-  for (const filename of micromatch(contentFiles, ['*.json', '!_*.json', '!home.json'])) {
+  for (const filename of micromatch(contentFiles, ['*.json', '!_*.json', `!${HOME_FILENAME}`])) {
     console.log(`READ ${CONTENT_DIRNAME}/${filename}`);
     const contentPath = path.join(contentDir, filename);
     let data = JSON.parse(await fs.readFile(contentPath, 'utf8'));
+
+    // skip hidden projects
+    if (hiddenProjects.has(data.slug)) {
+      console.log(`  skipping ${data.slug} (hidden)`);
+      continue;
+    }
     
     // format title
     // data.title = await marked.parseInline(data.title);
@@ -208,7 +224,7 @@ async function main() {
     try {
       await fs.writeFile(outputPath, html);
       if (data.slug in projects) {
-        console.log(`Duplicate project ${data.slug}, skipping`);
+        console.log(`  skipping ${data.slug} (duplicate slug)`);
       } else {
         console.log(`  WRITE ${PROJECTS_DIRNAME}/${data.slug}.html`);
         projects[data.slug] = data;
@@ -219,9 +235,6 @@ async function main() {
   }
 
   /* render home page */
-
-  const homePath = path.join(contentDir, 'home.json');
-  const home = JSON.parse(await fs.readFile(homePath, 'utf8'));
 
   const homeData = {
     projects: home.projects
